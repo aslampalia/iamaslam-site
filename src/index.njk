@@ -21,13 +21,64 @@
   <meta name="twitter:image" content="https://iamaslam.com/assets/og-image.png">
   <meta name="twitter:title" content="Aslam — Personal Digital Space">
   <meta name="twitter:description" content="Notes on technology, AI, electronics and markets.">
-  <meta name="theme-color" content="#FFFCF7">
+  <meta name="theme-color" content="#FAF6EC">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="alternate" type="application/rss+xml" title="Aslam — Writing" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter+Tight:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* ===== The Aslam Gazette — homepage edition (Dec 2026) ===== */
+    .gz-main { background: #E7E0CC; padding: 5.6rem 0 2.6rem; }
+    .gz-sheet { max-width: 1060px; margin: 0 auto; background: #FAF6EC; box-shadow: 0 4px 30px rgba(60,50,20,.25); padding: 34px 48px 42px; color: #17150F; font-family: "Source Serif 4", Georgia, serif; }
+    .gz-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid #17150F; padding-bottom: 8px; }
+    .gz-masthead { text-align: center; padding: 20px 0 6px; }
+    .gz-masthead h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: clamp(52px, 9.5vw, 100px); letter-spacing: -.01em; line-height: 1; margin: 0; }
+    .gz-masthead h1 i { color: #9E2B25; font-style: normal; }
+    .gz-tagline { font-style: italic; font-size: 16.5px; color: #33301F; margin-top: 10px; }
+    .gz-dateline { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 3px solid #17150F; border-bottom: 1px solid #17150F; padding: 8px 2px; margin-top: 16px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+    .gz-lead { display: grid; grid-template-columns: 1fr 168px; gap: 34px; padding: 30px 0 26px; border-bottom: 1px solid #17150F; }
+    .gz-kicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #9E2B25; margin-bottom: 12px; }
+    .gz-lead h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 45px); line-height: 1.12; margin: 0 0 16px; }
+    .gz-lead p { font-size: 17.5px; line-height: 1.62; max-width: 600px; margin: 0; }
+    .gz-byline { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #5E594C; margin-top: 16px; }
+    .gz-portrait { margin: 0; }
+    .gz-portrait img { width: 168px; height: 168px; object-fit: cover; filter: grayscale(1) contrast(1.05); border: 1px solid #17150F; display: block; }
+    .gz-portrait figcaption { font-size: 12.5px; font-style: italic; color: #5E594C; margin-top: 7px; line-height: 1.45; }
+    .gz-cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0; padding-top: 26px; }
+    .gz-main-col { padding-right: 30px; border-right: 1px solid #C9C2AC; }
+    .gz-side { padding-left: 30px; }
+    .gz-sec-k { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 2px solid #17150F; padding-bottom: 6px; margin: 0 0 6px; }
+    .gz-story { display: block; text-decoration: none; color: #17150F; padding: 15px 0; border-bottom: 1px solid #C9C2AC; }
+    .gz-story:last-child { border-bottom: none; }
+    .gz-story .k { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #9E2B25; }
+    .gz-story h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 21.5px; line-height: 1.28; margin: 4px 0 6px; }
+    .gz-story p { font-size: 14.5px; line-height: 1.55; color: #3B382C; margin: 0; }
+    .gz-story .meta { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #5E594C; margin-top: 7px; display: block; }
+    .gz-story:hover h3 { color: #9E2B25; }
+    .gz-brief { padding: 12px 0; border-bottom: 1px solid #C9C2AC; }
+    .gz-brief h4 { font-size: 16.5px; font-weight: 600; margin: 0 0 4px; }
+    .gz-brief p { font-size: 14px; line-height: 1.55; color: #3B382C; margin: 0; }
+    .gz-indexbox { border: 2px solid #17150F; padding: 18px 20px; margin-top: 26px; }
+    .gz-indexbox h4 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 19px; margin: 0 0 8px; }
+    .gz-indexbox a { display: flex; justify-content: space-between; gap: 10px; color: #17150F; text-decoration: none; font-size: 15.5px; padding: 7px 0; border-bottom: 1px dotted #C9C2AC; }
+    .gz-indexbox a:last-child { border-bottom: none; }
+    .gz-indexbox a span { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #5E594C; white-space: nowrap; }
+    .gz-indexbox a:hover { color: #9E2B25; }
+    .gz-hello { margin-top: 28px; border-top: 3px solid #17150F; padding-top: 20px; text-align: center; }
+    .gz-hello h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: clamp(26px, 3.6vw, 38px); margin: 0 0 10px; }
+    .gz-hello a { font-size: 19px; color: #9E2B25; text-decoration: none; border-bottom: 1px solid #9E2B25; }
+    .gz-hello p { font-style: italic; color: #5E594C; font-size: 14.5px; margin-top: 10px; }
+    .gz-foot { margin-top: 26px; border-top: 1px solid #17150F; padding-top: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #5E594C; }
+    @media (max-width: 820px) {
+      .gz-sheet { padding: 24px 20px 32px; }
+      .gz-cols { grid-template-columns: 1fr; }
+      .gz-main-col { border-right: none; padding-right: 0; }
+      .gz-side { padding-left: 0; margin-top: 26px; }
+      .gz-lead { grid-template-columns: 1fr; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,178 +93,85 @@
 {% endblock %}
 
 {% block content %}
-<main id="main">
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="top" aria-label="Introduction">
-      <div class="sticker sticker-circle" aria-hidden="true"></div>
-      <div class="sticker sticker-square" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <p class="hero-pill reveal"><span class="pdot" aria-hidden="true"></span>Personal digital space</p>
-        <h1 class="hero-title reveal">A<span class="mark">SLAM</span><span class="dot">.</span></h1>
-        <p class="hero-sub reveal">I work with <strong>Tesla&rsquo;s Autopilot team</strong>, and spend my time learning how the modern world actually works.</p>
-        <div class="hero-ctas reveal">
-          <a class="btn btn-primary" href="#writing">Read the essays <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="topics-label reveal">Fields of interest — tap a sticker</p>
-        <div class="topics reveal" role="list" aria-label="Fields of interest">
-          <button class="chip chip-flame" role="listitem" data-title="Technology" data-desc="The systems underneath modern life — software, hardware, and infrastructure."><span class="cdot" aria-hidden="true"></span>Technology</button>
-          <button class="chip chip-cobalt" role="listitem" data-title="AI" data-desc="Machine intelligence — how it works, and what it means for how we think and work."><span class="cdot" aria-hidden="true"></span>AI</button>
-          <button class="chip chip-teal" role="listitem" data-title="Electronics" data-desc="Circuits, microcontrollers, and the quiet joy of building things that blink."><span class="cdot" aria-hidden="true"></span>Electronics</button>
-          <button class="chip chip-violet" role="listitem" data-title="Markets" data-desc="Price, incentives, and the economics of whatever comes next."><span class="cdot" aria-hidden="true"></span>Markets</button>
-        </div>
-        <p class="topic-note reveal" id="topic-note" aria-live="polite">Four fields, one curiosity. Tap a sticker to see what each one means here.</p>
-      </div>
-    </section>
+<main id="main" class="gz-main">
+  <div class="gz-sheet" id="top">
+    <div class="gz-top"><span>Est. 2026</span><span>One writer · No staff · No ads</span><span>Free, always</span></div>
 
-    <!-- ===== Marquee ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Artificial Intelligence</span><span>Electronics</span><span>Financial Markets</span><span>Building Things</span><span>Autonomous Systems</span><span>Battery Technology</span>
-        <span>Artificial Intelligence</span><span>Electronics</span><span>Financial Markets</span><span>Building Things</span><span>Autonomous Systems</span><span>Battery Technology</span>
-      </div>
+    <div class="gz-masthead">
+      <h1>The Aslam Gazette<i>.</i></h1>
+      <p class="gz-tagline">Notes on technology, machines and markets — set down plainly, with the work shown.</p>
     </div>
 
-    <!-- ===== Now ===== -->
-    <section class="section sec-band" id="now" aria-labelledby="now-title">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="eyebrow" style="--dot: var(--flame)">01 — Now</p>
-          <h2 class="sec-title" id="now-title">What I&rsquo;m <span class="mark">exploring</span></h2>
-          <p class="sec-sub">A living list. It changes as my curiosity does — last updated September 2026.</p>
-        </div>
-        <div class="now-grid">
-          <article class="now-card reveal" style="--ac: var(--flame); --ac-soft: var(--flame-soft)">
-            <div class="now-card-top"><span class="now-num">01</span><span class="now-dot" aria-hidden="true"></span></div>
-            <h3 class="now-name">Autonomous Systems</h3>
-            <p class="now-desc">How machines perceive, decide, and move through the world.</p>
-            <span class="now-tag">Active</span>
-          </article>
-          <article class="now-card reveal" style="--ac: var(--teal); --ac-soft: var(--teal-soft)">
-            <div class="now-card-top"><span class="now-num">02</span><span class="now-dot" aria-hidden="true"></span></div>
-            <h3 class="now-name">Battery Management Systems</h3>
-            <p class="now-desc">How energy is stored, balanced, and kept safe.</p>
-            <span class="now-tag">Studying</span>
-          </article>
-          <article class="now-card reveal" style="--ac: var(--cobalt); --ac-soft: var(--cobalt-soft)">
-            <div class="now-card-top"><span class="now-num">03</span><span class="now-dot" aria-hidden="true"></span></div>
-            <h3 class="now-name">Artificial Intelligence</h3>
-            <p class="now-desc">Following the frontier — models, agents, and what&rsquo;s actually new.</p>
-            <span class="now-tag">Active</span>
-          </article>
-          <article class="now-card reveal" style="--ac: var(--magenta); --ac-soft: var(--magenta-soft)">
-            <div class="now-card-top"><span class="now-num">04</span><span class="now-dot" aria-hidden="true"></span></div>
-            <h3 class="now-name">Electronics</h3>
-            <p class="now-desc">Microcontrollers, circuits, and learning by building.</p>
-            <span class="now-tag">Building</span>
-          </article>
-          <article class="now-card reveal" style="--ac: var(--violet); --ac-soft: var(--violet-soft)">
-            <div class="now-card-top"><span class="now-num">05</span><span class="now-dot" aria-hidden="true"></span></div>
-            <h3 class="now-name">Financial Markets</h3>
-            <p class="now-desc">Six years of investing — still watching price discover truth.</p>
-            <span class="now-tag">Active</span>
-          </article>
-          <article class="now-card reveal" style="--ac: var(--teal); --ac-soft: var(--teal-soft)">
-            <div class="now-card-top"><span class="now-num">06</span><span class="now-dot" aria-hidden="true"></span></div>
-            <h3 class="now-name">Microcontroller Prototypes</h3>
-            <p class="now-desc">Hands-on builds — circuits and code, learning electronics by making things work.</p>
-            <span class="now-tag">Ongoing</span>
-          </article>
-          <article class="now-card reveal" style="--ac: var(--flame); --ac-soft: var(--flame-soft)">
-            <div class="now-card-top"><span class="now-num">07</span><span class="now-dot" aria-hidden="true"></span></div>
-            <h3 class="now-name">iamaslam.com</h3>
-            <p class="now-desc">This site. Hand-built with plain HTML, CSS and JavaScript — no frameworks, no tracking.</p>
-            <span class="now-tag">Live</span>
-          </article>
-        </div>
+    <div class="gz-dateline"><span>California</span><span id="gz-date">Today&rsquo;s edition</span><span>iamaslam.com</span></div>
+
+    <section class="gz-lead" id="about" aria-label="About">
+      <div>
+        <p class="gz-kicker">The Editor, In Brief</p>
+        <h2>A personal paper about how the modern world actually works.</h2>
+        <p>I&rsquo;m Aslam. I work with <strong>Tesla&rsquo;s Autopilot team</strong>, and the rest of my hours go to the questions that won&rsquo;t leave me alone — what AI is really doing to economics, how a battery stays alive, why a stock moves. Everything I conclude gets printed here, including the trades that lost.</p>
+        <p class="gz-byline">By Aslam — Editor, Reporter &amp; Pressman</p>
       </div>
+      <figure class="gz-portrait">
+        <img src="assets/aslam-photo.jpg" alt="Aslam" width="168" height="168">
+        <figcaption>The editor, off duty. He also sweeps the office.</figcaption>
+      </figure>
     </section>
 
-    <!-- ===== Writing ===== -->
-    <section class="section sec-band" id="writing" aria-labelledby="writing-title" style="background: var(--paper-2)">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="eyebrow" style="--dot: var(--cobalt)">02 — Writing</p>
-          <h2 class="sec-title" id="writing-title">Notes &amp; <span class="mark">essays</span></h2>
-          <p class="sec-sub">Long-form thinking on AI and economics. Written by a human, read by whoever&rsquo;s curious.</p>
-        </div>
-        <div class="writing-list">
+    <div class="gz-cols">
+      <div class="gz-main-col" id="writing">
+        <p class="gz-sec-k">Latest Dispatches</p>
 {% for essay in collections.essays | reverse %}
-          <a class="article-card reveal" href="{{ essay.page.fileSlug }}/">
-            <span>
-              <span class="article-meta">
-                <span class="meta-pill cat">{{ essay.data.cat }}</span>
-                <span class="meta-pill">{{ essay.data.date | shortDate }}</span>
-                <span class="meta-pill">{{ essay.templateContent | readTime }}</span>
-              </span>
-              <h3 class="article-title">{{ essay.data.title }}</h3>
-              <p class="article-desc">{{ essay.data.desc }}</p>
-            </span>
-            <span class="article-arrow" aria-hidden="true">→</span>
-          </a>
+        <a class="gz-story" href="{{ essay.page.fileSlug }}/">
+          <span class="k">{{ essay.data.cat }}</span>
+          <h3>{{ essay.data.title }}</h3>
+          <p>{{ essay.data.desc }}</p>
+          <span class="meta">{{ essay.data.date | shortDate }} · {{ essay.templateContent | readTime }}</span>
+        </a>
 {% endfor %}
-        </div>
       </div>
+
+      <aside class="gz-side">
+        <p class="gz-sec-k">Matters Under Study</p>
+        <div class="gz-brief"><h4>Autonomous Systems</h4><p>How machines perceive, decide, and move through the world.</p></div>
+        <div class="gz-brief"><h4>Battery Systems</h4><p>How energy is stored, balanced, and kept safe.</p></div>
+        <div class="gz-brief"><h4>Artificial Intelligence</h4><p>Models, agents, and what&rsquo;s actually new.</p></div>
+        <div class="gz-brief"><h4>Electronics</h4><p>Circuits, microcontrollers, and learning by building.</p></div>
+        <div class="gz-brief" style="border-bottom:none"><h4>Financial Markets</h4><p>Watching price discover truth.</p></div>
+
+        <div class="gz-indexbox">
+          <h4>The Index — His Own Machines</h4>
+          <a href="trade-journal/">Trade Journal <span>Running</span></a>
+          <a href="https://whatif.iamaslam.com/">What-If Machine <span>Running</span></a>
+          <a href="magic-setup/">Magic Setup <span>Written Up</span></a>
+          <a href="watchlists/">Watchlists <span>Running</span></a>
+        </div>
+
+        <div class="gz-indexbox">
+          <h4>About the Editor</h4>
+          <a href="#about">Education <span>Master&rsquo;s, Business &amp; Commerce</span></a>
+          <a href="#writing">Markets <span>Investing 6 years</span></a>
+          <a href="#about">Currently <span>Studying Battery Systems</span></a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="gz-hello" id="contact" aria-label="Contact">
+      <h2>Have something interesting? Write to the paper.</h2>
+      <a href="mailto:hello@iamaslam.com">hello@iamaslam.com</a>
+      <p>The editor reads everything. He replies to most things.</p>
     </section>
 
-
-
-    <!-- ===== About ===== -->
-    <section class="section sec-band" id="about" aria-labelledby="about-title" style="background: var(--paper-2)">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="eyebrow" style="--dot: var(--sun)">03 — About</p>
-          <h2 class="sec-title" id="about-title">The short <span class="mark">version</span></h2>
-        </div>
-        <p class="about-statement reveal">I work with <strong>Tesla&rsquo;s Autopilot team</strong>, and I&rsquo;m fascinated by the systems underneath modern life — the machines that drive themselves, the batteries that power them, and the intelligence increasingly woven through both.</p>
-        <div class="journey reveal" aria-label="Journey">
-          <div class="journey-step">
-            <span class="js-num">Step 01</span>
-            <h3>Business</h3>
-            <p>Started in business and commerce — learned how markets move and why incentives matter.</p>
-          </div>
-          <div class="journey-step">
-            <span class="js-num">Step 02</span>
-            <h3>Technology</h3>
-            <p>Moved from using technology to needing to understand it. Taught myself along the way.</p>
-          </div>
-          <div class="journey-step">
-            <span class="js-num">Step 03</span>
-            <h3>Autonomous Systems</h3>
-            <p>Now working with Tesla&rsquo;s Autopilot team — machines that perceive and decide.</p>
-          </div>
-          <div class="journey-step">
-            <span class="js-num">Step 04</span>
-            <h3>Electronics</h3>
-            <p>Prototyping with microcontrollers. There&rsquo;s no faster teacher than a circuit that won&rsquo;t blink.</p>
-          </div>
-          <div class="journey-step">
-            <span class="js-num">Step 05</span>
-            <h3>Battery Systems</h3>
-            <p>Studying battery management — because the future runs on stored energy.</p>
-          </div>
-          <div class="journey-step">
-            <span class="js-num">Step 06</span>
-            <h3>Artificial Intelligence</h3>
-            <p>Writing and thinking about where intelligence is going — and what it costs.</p>
-          </div>
-        </div>
-        <div class="facts reveal">
-          <div class="fact"><span class="flabel">Education</span><p>Master&rsquo;s in Economics &amp; Commerce</p></div>
-          <div class="fact"><span class="flabel">Markets</span><p>Investing for 6 years</p></div>
-          <div class="fact"><span class="flabel">Currently</span><p>Battery Management Systems certification</p></div>
-        </div>
-        <p class="about-close reveal">My background is unconventional — I came to technology through business and went deeper from there. This site is where I keep notes on what I&rsquo;m learning, building, and thinking about.</p>
-      </div>
-      <div class="contact-band" id="contact" aria-labelledby="contact-title">
-        <div class="container contact-inner" style="padding-top: 3.5rem; padding-bottom: 3.5rem;">
-          <h2 class="contact-title reveal" id="contact-title">Have something <span class="mark">interesting</span>?<br>Say hello.</h2>
-          <a class="contact-mail reveal" href="mailto:hello@iamaslam.com">hello@iamaslam.com <span aria-hidden="true">↗</span></a>
-          <p class="contact-note reveal">I read everything. I reply to most things.</p>
-        </div>
-      </div>
-    </section>
-
-
-  </main>
+    <div class="gz-foot"><span>© 2026 Aslam · Set in type by hand</span><span>Printed on the internet · California</span></div>
+  </div>
+</main>
+<script>
+  (function () {
+    var el = document.getElementById("gz-date");
+    if (el) {
+      try {
+        el.textContent = new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      } catch (e) { /* keep fallback text */ }
+    }
+  })();
+</script>
 {% endblock %}
