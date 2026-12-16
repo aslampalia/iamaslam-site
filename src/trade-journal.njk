@@ -14,15 +14,15 @@
   <meta property="og:title" content="Trade Journal — Aslam">
   <meta property="og:description" content="1:1 RR calculator (8% stop, 8% target, 40-day time exit), a device journal for anyone, and Aslam's live journal.">
   <meta property="og:url" content="https://iamaslam.com/trade-journal/">
-  <meta name="theme-color" content="#FFFCF7">
+  <meta name="theme-color" content="#FAF6EC">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter+Tight:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/main.css">
   <style>
     .tj-wrap { max-width: 860px; margin: 0 auto; }
-    .tj-card { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow); padding: 1.1rem 1.1rem 1.25rem; margin-bottom: 1.6rem; }
+    .tj-card { background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow); padding: 1.1rem 1.1rem 1.25rem; margin-bottom: 1.6rem; }
     .tj-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
     @media (max-width: 560px) { .tj-form { grid-template-columns: 1fr; } }
     .tj-field label { display: block; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-70); margin-bottom: 0.35rem; }
@@ -35,18 +35,18 @@
     .tj-out .k { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
     .tj-out .v { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.05; margin-top: 0.2rem; }
     .tj-out .s { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-70); margin-top: 0.25rem; }
-    .tj-out.sl { box-shadow: 4px 4px 0 #d64541; } .tj-out.sl .k { color: #d64541; }
-    .tj-out.tp { box-shadow: 4px 4px 0 #1a9850; } .tj-out.tp .k { color: #1a9850; }
-    .tj-out.tm { box-shadow: 4px 4px 0 #b8860b; } .tj-out.tm .k { color: #b8860b; }
+    .tj-out.sl { box-shadow: inset 0 -3px 0 #d64541; } .tj-out.sl .k { color: #d64541; }
+    .tj-out.tp { box-shadow: inset 0 -3px 0 #1a9850; } .tj-out.tp .k { color: #1a9850; }
+    .tj-out.tm { box-shadow: inset 0 -3px 0 #b8860b; } .tj-out.tm .k { color: #b8860b; }
     .tj-add { margin-top: 1.1rem; width: 100%; }
     .tj-note { font-size: 0.85rem; color: var(--ink-70); margin-top: 0.8rem; }
     .tj-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; }
-    .tj-score { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.7rem 0.9rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; }
+    .tj-score { background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.7rem 0.9rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; }
     .tj-score:empty { display: none; }
     .tj-score .hd { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 0.35rem; }
     .tj-score div { margin: 0.18rem 0; }
     .tj-score .dim { color: var(--ink-70); font-weight: 400; }
-    .tj-dash { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.8rem 0.9rem 0.9rem; margin-bottom: 1rem; }
+    .tj-dash { background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.8rem 0.9rem 0.9rem; margin-bottom: 1rem; }
     .tj-dash:empty { display: none; }
     .tj-dash .hd { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; margin-bottom: 0.55rem; }
     .tj-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 0.5rem; margin-bottom: 0.7rem; }
@@ -60,7 +60,7 @@
     .tj-scroll2 { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
     .tj-scroll2 svg { width: auto; max-width: none; }
     .tj-legend { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; margin-top: 0.3rem; }
-    .tj-entry { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.8rem 0.9rem; margin-bottom: 0.9rem; }
+    .tj-entry { background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.8rem 0.9rem; margin-bottom: 0.9rem; }
     .tj-row1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; }
     .tj-tick { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.02em; }
     .tj-nums { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; }
@@ -70,7 +70,7 @@
     .tj-badge.won { background: #1a9850; color: #fff; }
     .tj-badge.lost { background: #d64541; color: #fff; }
     .tj-badge.time { background: #b8860b; color: #fff; }
-    .tj-bar { height: 14px; border: 2px solid var(--ink); background: #eee7d8; margin-top: 0.6rem; position: relative; }
+    .tj-bar { height: 14px; border: 2px solid var(--ink); background: var(--paper-3); margin-top: 0.6rem; position: relative; }
     .tj-bar > div { height: 100%; transition: width 0.3s; }
     .tj-bar .g { background: #1a9850; } .tj-bar .y { background: #f2c018; } .tj-bar .r { background: #d64541; }
     .tj-days { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-top: 0.4rem; }
@@ -97,11 +97,12 @@
 <main id="main">
   <section class="section" id="top" aria-label="Trade journal">
     <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow" style="--dot: var(--teal)">Trade Journal</p>
-        <h1 class="sec-title">The retest system, <span class="mark">on rails</span></h1>
-        <p class="sec-sub">Enter an entry price and get the stop loss at &minus;8%, the take profit at +8% (1:1), and the hard time exit after 40 trading days. Log trades in your own journal — saved on your device, with backup and restore. Aslam&rsquo;s own journal is live below for everyone to watch; only he can write in it.</p>
+      <div class="sec-head" style="text-align:center; margin-bottom:0;">
+        <h1 class="sec-title" style="margin:0 auto;">The Scoreboard</h1>
+        <p class="sec-sub" style="margin-left:auto; margin-right:auto;">The editor&rsquo;s swing trades, kept in public — winners and losers printed alike. Enter an entry price and get the stop loss at &minus;8%, the take profit at +8% (1:1), and the hard time exit after 40 trading days. Log trades in your own journal — saved on your device, with backup and restore. Aslam&rsquo;s own journal is live below for everyone to watch; only he can write in it.</p>
       </div>
+      <div class="mp-dateline"><span>California</span><span id="sb-date">Today&rsquo;s edition</span><span>Section C</span></div>
+      <script>(function(){var e=document.getElementById('sb-date');if(e){try{e.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});}catch(x){}}})();</script>
 
       <div class="tj-wrap">
         <div class="tj-card">

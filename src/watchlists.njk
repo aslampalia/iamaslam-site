@@ -14,67 +14,82 @@
   <meta property="og:title" content="Watchlists — Aslam">
   <meta property="og:description" content="Stocks Aslam is watching — long term, options, swings, and the names that triggered the morning market brief's setup.">
   <meta property="og:url" content="https://iamaslam.com/watchlists/">
-  <meta name="theme-color" content="#FFFCF7">
+  <meta name="theme-color" content="#FAF6EC">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter+Tight:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/main.css">
 </head>
 {% endblock %}
 
 {% block content %}
 <main id="main">
-  <section class="section" id="top" aria-label="Watchlists">
+  <section class="section" id="top" aria-label="Watchlists — The Market Page">
     <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow" style="--dot: var(--teal)">Watchlists</p>
-        <h1 class="sec-title">What I&rsquo;m <span class="mark">watching</span></h1>
-        <p class="sec-sub">Separate lists for separate jobs — long term, options, swings. The Market Brief list fills itself: every morning, any stock that triggers the magic setup joins it automatically. Tap a ticker for its quote.</p>
+      <div class="sec-head" style="text-align:center; margin-bottom:0;">
+        <h1 class="sec-title" style="margin:0 auto;">The Market Page</h1>
+        <p class="sec-sub" style="margin-left:auto; margin-right:auto;">The editor&rsquo;s watchlists, printed in full — nothing added, nothing quietly removed.</p>
       </div>
+      <div class="mp-dateline"><span>California</span><span id="mp-date">Today&rsquo;s edition</span><span>Section B</span></div>
 
-      <div class="wl-grid">
+      <div class="mp-layout">
+        <div>
+          <p class="mp-intro">Separate lists for separate jobs — long term, options, swings. The Market Brief list fills itself: every morning, any stock that triggers the magic setup joins it automatically. Tap a ticker for its quote.</p>
+
+          <div class="wl-grid">
 {% for wl in collections.watchlists %}
-        <article class="wl-card">
-          <div class="wl-card-top">
-            <h2 class="wl-name">{{ wl.data.title }}</h2>
+            <article class="wl-card">
+              <div class="wl-card-top">
+                <h2 class="wl-name">{{ wl.data.title }}</h2>
 {% if wl.data.auto %}
-            <span class="wl-badge">Auto · morning scan</span>
+                <span class="wl-badge">Auto · Morning Scan</span>
 {% endif %}
-          </div>
+              </div>
 {% if wl.data.desc %}
-          <p class="wl-desc">{{ wl.data.desc }}</p>
+              <p class="wl-desc">{{ wl.data.desc }}</p>
 {% endif %}
 {% if wl.data.auto %}
-          <ul class="wl-list" id="brief-live-list"></ul>
-          <p class="wl-empty" id="brief-live-empty">Nothing here yet.</p>
-          <p class="wl-count" id="brief-live-count"></p>
+              <ul class="wl-list" id="brief-live-list"></ul>
+              <p class="wl-empty" id="brief-live-empty">No triggers posted at press time. The scan runs before the open, every trading day.</p>
+              <p class="wl-count" id="brief-live-count"></p>
 {% elif wl.data.tickers and wl.data.tickers.length %}
-          <ul class="wl-list">
+              <ul class="wl-list">
 {% for t in wl.data.tickers %}
-            <li class="wl-item">
-              <a class="wl-ticker" href="https://finance.yahoo.com/quote/{{ t.symbol | upper }}" target="_blank" rel="noopener">${{ t.symbol | upper }}</a>
+                <li class="wl-item">
+                  <a class="wl-ticker" href="https://finance.yahoo.com/quote/{{ t.symbol | upper }}" target="_blank" rel="noopener">${{ t.symbol | upper }}</a>
 {% if t.note %}
-              <span class="wl-note">{{ t.note }}</span>
+                  <span class="wl-note">{{ t.note }}</span>
 {% endif %}
-            </li>
+                </li>
 {% endfor %}
-          </ul>
-          <p class="wl-count">{{ wl.data.tickers.length }} stock{% if wl.data.tickers.length != 1 %}s{% endif %}</p>
+              </ul>
+              <p class="wl-count">{{ wl.data.tickers.length }} stock{% if wl.data.tickers.length != 1 %}s{% endif %}</p>
 {% else %}
-          <p class="wl-empty">Nothing here yet.</p>
+              <p class="wl-empty">No names posted.</p>
 {% endif %}
 {% if wl.templateContent %}
-          <div class="wl-notes">{{ wl.templateContent | safe }}</div>
+              <div class="wl-notes">{{ wl.templateContent | safe }}</div>
 {% endif %}
-        </article>
+            </article>
 {% endfor %}
-      </div>
+          </div>
+        </div>
 
-      <p class="wl-foot">Lists are edited from the site admin. The Market Brief list updates live from the morning scan — tickers are added when they trigger, never removed automatically.</p>
+        <aside>
+          <div class="mp-box">
+            <h3>How This Page Works</h3>
+            <p>Lists are edited from the site admin. The Market Brief list updates live from the morning scan — tickers are added when they trigger, never removed automatically.</p>
+            <p>An empty list is printed empty. The paper does not pad its pages.</p>
+          </div>
+          <p class="mp-note"><b>A note on the record.</b> Every name that appears here stays in the archive with the date it was posted, so a bad call can be checked later — including by the editor.</p>
+        </aside>
+      </div>
 
       <script>
       (function () {
+        var dEl = document.getElementById('mp-date');
+        if (dEl) { try { dEl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) {} }
         var list = document.getElementById('brief-live-list');
         var empty = document.getElementById('brief-live-empty');
         var count = document.getElementById('brief-live-count');

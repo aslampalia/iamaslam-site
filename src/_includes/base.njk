@@ -7,22 +7,6 @@
 
   {% block progress %}{% endblock %}
 
-  <div class="navwrap">
-    <header class="navbar">
-      <a class="wordmark" href="{{ root }}#top" aria-label="Aslam — home">ASLAM<span class="dot">.</span></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link" href="{{ root }}#writing">Writing</a>
-        <a class="nav-link" href="{{ root }}watchlists/">Watchlists</a>
-        <a class="nav-link" href="{{ root }}trade-journal/">Trade Journal</a>
-        <a class="nav-link" href="{{ root }}chart-of-the-day/">Charts</a>
-        <a class="nav-link" href="{{ root }}#about">About</a>
-
-      </nav>
-      <a class="btn btn-primary btn-sm" href="{{ root }}#contact">Say hello</a>
-      <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu-overlay" aria-label="Open menu">☰</button>
-    </header>
-  </div>
-
   <div class="menu-overlay" id="menu-overlay" role="dialog" aria-label="Menu" aria-hidden="true">
     <button class="menu-close" id="menu-close" aria-label="Close menu">✕</button>
     <nav aria-label="Mobile">
@@ -34,17 +18,34 @@
     </nav>
   </div>
 
-  {% block content %}{% endblock %}
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span class="fbrand">ASLAM<span style="color: var(--flame)">.</span></span>
-      <span>© <span id="year">2026</span> Aslam. All rights reserved.</span>
-      <span class="spacer"></span>
-      <span>Built by hand — HTML, CSS &amp; JS. No frameworks, no tracking.</span>
-      <a class="to-top" href="{{ toTop }}">Back to top ↑</a>
+  <div class="site-sheet">
+    <div class="navwrap">
+      <header class="navbar">
+        <a class="wordmark" href="{{ root }}#top" aria-label="The Aslam Gazette — home">The Aslam Gazette<span class="dot">.</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="{{ root }}#writing">Writing</a>
+          <a class="nav-link" href="{{ root }}watchlists/">Watchlists</a>
+          <a class="nav-link" href="{{ root }}trade-journal/">Trade Journal</a>
+          <a class="nav-link" href="{{ root }}chart-of-the-day/">Charts</a>
+          <a class="nav-link" href="{{ root }}#about">About</a>
+        </nav>
+        <a class="btn btn-primary btn-sm" href="{{ root }}#contact">Say hello</a>
+        <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu-overlay" aria-label="Open menu">☰</button>
+      </header>
     </div>
-  </footer>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="fbrand">The Aslam Gazette<span style="color: var(--flame)">.</span></span>
+        <span>© <span id="year">2026</span> Aslam · California</span>
+        <span class="spacer"></span>
+        <span>Set in type by hand — no frameworks, no tracking</span>
+        <a class="to-top" href="{{ toTop }}">Back to top ↑</a>
+      </div>
+    </footer>
+  </div>
 
   <script src="{{ root }}js/main.js" defer></script>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
