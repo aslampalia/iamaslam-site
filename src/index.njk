@@ -38,14 +38,11 @@
     .gz-masthead h1 i { color: #9E2B25; font-style: normal; }
     .gz-tagline { font-style: italic; font-size: 16.5px; color: #33301F; margin-top: 10px; }
     .gz-dateline { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 3px solid #17150F; border-bottom: 1px solid #17150F; padding: 8px 2px; margin-top: 16px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
-    .gz-lead { display: grid; grid-template-columns: 1fr 168px; gap: 34px; padding: 30px 0 26px; border-bottom: 1px solid #17150F; }
+    .gz-lead { padding: 30px 0 26px; border-bottom: 1px solid #17150F; }
     .gz-kicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #9E2B25; margin-bottom: 12px; }
     .gz-lead h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 45px); line-height: 1.12; margin: 0 0 16px; }
-    .gz-lead p { font-size: 17.5px; line-height: 1.62; max-width: 600px; margin: 0; }
+    .gz-lead p { font-size: 17.5px; line-height: 1.62; max-width: 640px; margin: 0; }
     .gz-byline { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #5E594C; margin-top: 16px; }
-    .gz-portrait { margin: 0; }
-    .gz-portrait img { width: 168px; height: 168px; object-fit: cover; filter: grayscale(1) contrast(1.05); border: 1px solid #17150F; display: block; }
-    .gz-portrait figcaption { font-size: 12.5px; font-style: italic; color: #5E594C; margin-top: 7px; line-height: 1.45; }
     .gz-cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0; padding-top: 26px; }
     .gz-main-col { padding-right: 30px; border-right: 1px solid #C9C2AC; }
     .gz-side { padding-left: 30px; }
@@ -76,7 +73,6 @@
       .gz-cols { grid-template-columns: 1fr; }
       .gz-main-col { border-right: none; padding-right: 0; }
       .gz-side { padding-left: 0; margin-top: 26px; }
-      .gz-lead { grid-template-columns: 1fr; }
     }
   </style>
   <script type="application/ld+json">
@@ -111,10 +107,6 @@
         <p>I&rsquo;m Aslam. I work with <strong>Tesla&rsquo;s Autopilot team</strong>, and the rest of my hours go to the questions that won&rsquo;t leave me alone — what AI is really doing to economics, how a battery stays alive, why a stock moves. Everything I conclude gets printed here, including the trades that lost.</p>
         <p class="gz-byline">By Aslam — Editor, Reporter &amp; Pressman</p>
       </div>
-      <figure class="gz-portrait">
-        <img src="assets/aslam-photo.jpg" alt="Aslam" width="168" height="168">
-        <figcaption>The editor, off duty. He also sweeps the office.</figcaption>
-      </figure>
     </section>
 
     <div class="gz-cols">
