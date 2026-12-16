@@ -4,6 +4,9 @@ permalink: /sitemap.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://iamaslam.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://iamaslam.com/watchlists/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://iamaslam.com/trade-journal/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://iamaslam.com/chart-of-the-day/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
 {% for essay in collections.essays | reverse %}
   <url><loc>https://iamaslam.com{{ essay.page.url }}</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
 {% endfor %}
