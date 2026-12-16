@@ -57,6 +57,8 @@
     .pos { color: #1a9850; } .neg { color: #d64541; }
     .tj-chart-k { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-70); margin: 0.65rem 0 0.3rem; }
     .tj-dash svg { display: block; width: 100%; height: auto; }
+    .tj-scroll2 { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    .tj-scroll2 svg { width: auto; max-width: none; }
     .tj-legend { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; margin-top: 0.3rem; }
     .tj-entry { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.8rem 0.9rem; margin-bottom: 0.9rem; }
     .tj-row1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; }
@@ -138,6 +140,18 @@
             <div class="tj-field" style="grid-column: 1 / -1">
               <label for="tj-thought">Your thought on this trade — optional</label>
               <textarea id="tj-thought" rows="2" maxlength="1000" placeholder="Why this trade? What are you watching? e.g. Bounce off oversold, RSI 19 — small size, out if it does not reclaim the strike by Wednesday." autocomplete="off"></textarea>
+            </div>
+            <div class="tj-field" style="grid-column: 1 / -1">
+              <label for="tj-why-entry">Why this trade — optional</label>
+              <textarea id="tj-why-entry" rows="2" maxlength="600" placeholder="The reason for taking this trade — the setup, the trigger, what has to happen for it to work." autocomplete="off"></textarea>
+            </div>
+            <div class="tj-field" style="grid-column: 1 / -1">
+              <label for="tj-why-stop">Why this stop — optional</label>
+              <textarea id="tj-why-stop" rows="2" maxlength="600" placeholder="Why the stop sits at that number — the level that proves the trade wrong." autocomplete="off"></textarea>
+            </div>
+            <div class="tj-field" style="grid-column: 1 / -1">
+              <label for="tj-why-target">Why this target — optional</label>
+              <textarea id="tj-why-target" rows="2" maxlength="600" placeholder="Why the target is that number — where the move is aimed, and why there." autocomplete="off"></textarea>
             </div>
             <div class="tj-field" id="tj-f-strike" style="display:none">
               <label for="tj-strike" id="tj-lbl-strike">Call strike ($)</label>
@@ -293,7 +307,8 @@
       tmEl = $("tj-tm"), slSub = $("tj-sl-sub"), tpSub = $("tj-tp-sub"),
       tmSub = $("tj-tm-sub"), lockBtn = $("tj-lock"),
       mineTitle = $("tj-mine-title"), mineNote = $("tj-mine-note"),
-      aslamSec = $("tj-aslam-sec"), clsEl = $("tj-cls"), thoughtEl = $("tj-thought");
+      aslamSec = $("tj-aslam-sec"), clsEl = $("tj-cls"), thoughtEl = $("tj-thought"),
+      whyEntryEl = $("tj-why-entry"), whyStopEl = $("tj-why-stop"), whyTargetEl = $("tj-why-target");
   var serverRows = null;
   var serverError = false;
   var vetoData = null;
@@ -756,6 +771,17 @@
       if (e.rr.basis) rrh += ' <span class="dim">' + esc(e.rr.basis) + '</span>';
       html += rrh + '</div>';
     }
+    if (e.why && typeof e.why === "object") {
+      var whyParts = [["Why this trade:", e.why.entry], ["Why this stop:", e.why.stop], ["Why this target:", e.why.target]]
+        .filter(function (p) { return typeof p[1] === "string" && p[1].trim(); });
+      if (whyParts.length) {
+        var whyh = '<div class="tj-days">';
+        whyParts.forEach(function (p, i) {
+          whyh += (i ? '<br>' : '') + '<strong>' + p[0] + '</strong> ' + esc(p[1]);
+        });
+        html += whyh + '</div>';
+      }
+    }
     if (e.status === "active") {
       var left = daysLeft(e);
       var cls = barClass(Math.max(left, 0), hold);
@@ -1016,8 +1042,11 @@
         '<text x="' + cx + '" y="' + (zeroY + maxH + 36) + '" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">' + esc(e.ticker) + '</text>' +
         (pnls[i] !== null ? '<text x="' + cx + '" y="' + (zeroY + maxH + 52) + '" text-anchor="middle" font-size="11" style="fill:var(--ink-70)">' + money0(pnls[i]) + '</text>' : '');
     });
-    h += '<div class="tj-chart-k">Result of each closed trade — % and $</div>' +
-      '<svg viewBox="0 0 ' + W2 + ' ' + (zeroY + maxH + 60) + '" role="img" aria-label="Result per closed trade">' + bars2 + '</svg>';
+    // Scale rule: bars keep a fixed 58-unit column forever — the strip scrolls
+    // sideways instead of squeezing, and it opens scrolled to the newest trade
+    // (right end). 6 trades or 600, every label stays full size.
+    h += '<div class="tj-chart-k">Result of each closed trade — % and $' + (closed.length > 10 ? ' · scroll sideways for older trades' : '') + '</div>' +
+      '<div class="tj-scroll2"><svg viewBox="0 0 ' + W2 + ' ' + (zeroY + maxH + 60) + '" width="' + W2 + '" role="img" aria-label="Result per closed trade">' + bars2 + '</svg></div>';
     // Chart 3: cumulative P&L in $
     var cum = [], run = 0, hasCum = false;
     closed.forEach(function (e, i) { if (pnls[i] !== null) { run += pnls[i]; cum.push({ t: e.ticker, v: run }); hasCum = true; } });
@@ -1029,8 +1058,9 @@
       var X = function (i) { return cum.length === 1 ? W3 / 2 : pad + i * (W3 - 2 * pad) / (cum.length - 1); };
       var Y = function (v) { return pad + (hi - v) / (hi - lo) * (H3 - 2 * pad); };
       var pts = cum.map(function (c, i) { return X(i).toFixed(1) + "," + Y(c.v).toFixed(1); }).join(" ");
+      var dotR = cum.length > 30 ? 2.2 : 4;
       var dots = cum.map(function (c, i) {
-        return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(c.v).toFixed(1) + '" r="4" fill="' + (c.v >= 0 ? "#1a9850" : "#d64541") + '"/>';
+        return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(c.v).toFixed(1) + '" r="' + dotR + '" fill="' + (c.v >= 0 ? "#1a9850" : "#d64541") + '"/>';
       }).join("");
       var lastC = cum[cum.length - 1];
       h += '<div class="tj-chart-k">Cumulative profit / loss — $ over time</div>' +
@@ -1061,6 +1091,8 @@
     $("tj-score").innerHTML = unlocked() ? "" : ((serverRows && !serverError) ? scoreHTML(serverRows) : "");
     $("tj-dash-mine").innerHTML = unlocked() ? (serverRows ? dashHTML(serverRows) : "") : dashHTML(loadLocal());
     $("tj-dash").innerHTML = unlocked() ? "" : ((serverRows && !serverError) ? dashHTML(serverRows) : "");
+    // Open every per-trade strip at its right end — the newest trades.
+    Array.prototype.forEach.call(document.querySelectorAll(".tj-scroll2"), function (sc) { sc.scrollLeft = sc.scrollWidth; });
     if (!unlocked()) {
       var aEmpty = $("tj-aslam-empty");
       if (serverError) {
@@ -1124,6 +1156,12 @@
     if (clsEl.value) entry.cls = clsEl.value;
     var th = thoughtEl.value.trim();
     if (th) entry.thought = th.slice(0, 1000);
+    var whyIn = {};
+    var weV = whyEntryEl.value.trim(), wsV = whyStopEl.value.trim(), wtV = whyTargetEl.value.trim();
+    if (weV) whyIn.entry = weV.slice(0, 600);
+    if (wsV) whyIn.stop = wsV.slice(0, 600);
+    if (wtV) whyIn.target = wtV.slice(0, 600);
+    if (Object.keys(whyIn).length) entry.why = whyIn;
     if (jtype !== "stock") {
       var k1 = parseFloat(strikeEl.value), k2 = parseFloat(strike2El.value),
           prem = parseFloat(premiumEl.value), n = parseInt(contractsEl.value, 10);
@@ -1145,6 +1183,7 @@
       strikeEl.value = ""; strike2El.value = ""; premiumEl.value = "";
       contractsEl.value = ""; expiryEl.value = "";
       clsEl.value = ""; thoughtEl.value = "";
+      whyEntryEl.value = ""; whyStopEl.value = ""; whyTargetEl.value = "";
       dateEl.value = todayLocal();
       setType("stock");
       calc();
