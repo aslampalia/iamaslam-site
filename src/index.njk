@@ -106,23 +106,23 @@
     <section class="j-hero" id="top" aria-label="Intro">
       <span class="pill pill-card"><span class="pdot" aria-hidden="true"></span>Personal site · California · Est. 2026</span>
       <h1 class="j-h1">Markets, machines &amp; ideas — <span class="it">all written down, in the open.</span></h1>
-      <p class="j-sub" id="about">I&rsquo;m Aslam. I work with Tesla&rsquo;s Autopilot team, trade options with the book open, and build the tools I wish existed. Everything here is free.</p>
+      <p class="j-sub" id="about">I&rsquo;m Aslam. I work with Tesla&rsquo;s Autopilot team, build the tools I wish existed, and write down what I learn about AI, batteries and markets. Everything here is free.</p>
       <div class="j-ctas">
 {% for essay in collections.essays | reverse %}{% if loop.first %}
         <a class="j-cta dark" href="{{ essay.page.fileSlug }}/">Read the latest essay</a>
 {% endif %}{% endfor %}
-        <a class="j-cta light" href="trade-journal/">See the trade journal</a>
+        <a class="j-cta light" href="news/">Today&rsquo;s market news</a>
       </div>
     </section>
 
     <section class="j-cards" aria-label="The tools, working">
-      <a class="j-card" href="trade-journal/">
-        <p class="k blue">Trade Journal</p>
-        <h3>Live — the open book</h3>
-        <div id="j-rows">
-          <div class="j-trow"><span class="t">···</span><span class="p">Loading the journal…</span></div>
-        </div>
-        <div class="j-net"><span id="j-net-label">The journal</span><b id="j-net">→</b></div>
+      <a class="j-card" href="news/">
+        <p class="k blue">Market News</p>
+        <h3>Stories that move the market</h3>
+        <div class="j-tog"><span class="lbl">Earnings, explained simply</span><span class="st">PLAIN</span></div>
+        <div class="j-tog"><span class="lbl">Why a stock moved</span><span class="st">WHY</span></div>
+        <div class="j-tog"><span class="lbl">Full stories, no redirects</span><span class="st">FULL</span></div>
+        <p class="foot">New every morning · Stories expire in 24 hours</p>
       </a>
 
       <a class="j-card" href="charts/">
@@ -145,8 +145,8 @@
 
     <section class="j-steps" aria-label="How it works">
       <div class="j-step"><span class="n">01</span><h3>Write it</h3><p>Essays on AI, batteries and markets — plain language, real numbers, sources shown.</p></div>
-      <div class="j-step"><span class="n">02</span><h3>Trade it</h3><p>Swing options only on the magic setup. Every trade planned before it is placed.</p></div>
-      <div class="j-step"><span class="n">03</span><h3>Show the numbers</h3><p>The journal prints winners and losers alike. Nothing is deleted, nothing is hidden.</p></div>
+      <div class="j-step"><span class="n">02</span><h3>Build the tools</h3><p>Charts, a what-if machine and a news page — built by hand, running every day.</p></div>
+      <div class="j-step"><span class="n">03</span><h3>Share the scan</h3><p>The morning market brief goes out on Telegram at 04:15 PT — free for anyone.</p></div>
     </section>
 
     <section class="j-writing" id="writing" aria-label="Latest writing">
@@ -167,7 +167,7 @@
       <p class="wl-k">The Full Toolkit</p>
       <div class="j-tools">
         <div class="j-tool"><span class="dot" style="background:#0A7AFF"></span><h4>Writing</h4><p>{{ collections.essays.length }} essays</p></div>
-        <div class="j-tool"><span class="dot" style="background:#1F9D4D"></span><h4>Trading</h4><p><a href="trade-journal/">Journal</a> · <a href="watchlists/">Watchlists</a> · <a href="charts/">Charts</a></p></div>
+        <div class="j-tool"><span class="dot" style="background:#1F9D4D"></span><h4>Markets</h4><p><a href="watchlists/">Watchlists</a> · <a href="charts/">Charts</a> · <a href="news/">News</a></p></div>
         <div class="j-tool"><span class="dot" style="background:#E07B00"></span><h4>Machines</h4><p><a href="https://whatif.iamaslam.com/">What-If</a> · Market Brief · Alert Bot</p></div>
       </div>
     </section>
@@ -179,49 +179,5 @@
     </section>
   </div>
 </main>
-<script>
-  (function () {
-    var rowsEl = document.getElementById("j-rows");
-    var netEl = document.getElementById("j-net");
-    var netLabel = document.getElementById("j-net-label");
-    if (!rowsEl) return;
-    function isOpt(e) { return e && (e.jtype === "call" || e.jtype === "spread"); }
-    function tradePct(e) {
-      if (isOpt(e) && typeof e.exitPremium === "number" && typeof e.premium === "number" && e.premium > 0) return (e.exitPremium / e.premium - 1) * 100;
-      if (typeof e.exitPrice === "number" && e.entry > 0) return (e.exitPrice / e.entry - 1) * 100;
-      if (e.status === "won") return 8;
-      if (e.status === "lost") return -8;
-      return 0;
-    }
-    function tradePnl(e) {
-      if (isOpt(e) && typeof e.premium === "number" && e.premium > 0 && typeof e.contracts === "number" && typeof e.exitPremium === "number") return (e.exitPremium - e.premium) * e.contracts * 100;
-      if (typeof e.amount === "number" && typeof e.exitPrice === "number" && e.entry > 0) return (e.exitPrice / e.entry - 1) * e.amount;
-      return null;
-    }
-    function pct1(x) { return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1) + "%"; }
-    function money0(x) { return (x < 0 ? "−$" : "+$") + Math.abs(Math.round(x)).toLocaleString("en-US"); }
-    fetch("https://129-146-179-218.sslip.io/trade-journal-api/journal", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
-      .then(function (data) {
-        var rows = Array.isArray(data.entries) ? data.entries : [];
-        var closed = rows.filter(function (e) { return e.status !== "active"; })
-          .slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
-        if (!closed.length) { rowsEl.innerHTML = '<div class="j-trow"><span class="p">No closed trades yet — open the journal.</span></div>'; return; }
-        var net = 0, netN = 0;
-        closed.forEach(function (e) { var p = tradePnl(e); if (p !== null) { net += p; netN++; } });
-        rowsEl.innerHTML = closed.slice(0, 3).map(function (e) {
-          var pct = tradePct(e), pnl = tradePnl(e);
-          return '<div class="j-trow"><span class="t">' + e.ticker + '</span>' +
-            '<span class="p ' + (pct >= 0 ? "pos" : "neg") + '">' + pct1(pct) + '</span>' +
-            '<span class="d">' + (pnl !== null ? money0(pnl) : "") + '</span></div>';
-        }).join("");
-        netLabel.textContent = closed.length + " closed · Net";
-        netEl.textContent = netN ? money0(net) : "→";
-        if (net < 0) netEl.style.color = "#D63A2F";
-      })
-      .catch(function () {
-        rowsEl.innerHTML = '<div class="j-trow"><span class="p">The journal is live — open it to see every trade.</span></div>';
-      });
-  })();
-</script>
+
 {% endblock %}
